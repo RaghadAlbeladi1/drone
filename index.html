@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Riyadh Drone Security Command</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-sA+e2atLYYAJ2L0GaIYdCjQvCgaL5YNR1Qf2IeF2XY0="
+      crossorigin=""
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="top-bar">
+        <div class="branding">
+          <div class="logo">RDC</div>
+          <div>
+            <p class="eyebrow">Riyadh Drone Command</p>
+            <h1>Joint Security Operations</h1>
+          </div>
+        </div>
+        <div class="status-grid">
+          <div class="status-chip">
+            <span>Encryption</span>
+            <strong>AES-256 / Quantum Ready</strong>
+          </div>
+          <div class="status-chip">
+            <span>Secure Mesh</span>
+            <strong>9 active nodes</strong>
+          </div>
+          <div class="status-chip critical">
+            <span>Alerts</span>
+            <strong id="alert-count">0</strong>
+          </div>
+        </div>
+      </header>
+
+      <main class="main-grid">
+        <section class="map-panel">
+          <div id="map"></div>
+          <div class="map-overlay">
+            <div class="overlay-block">
+              <div class="overlay-title">Active Drones</div>
+              <div class="drone-grid" id="drone-grid"></div>
+            </div>
+            <div class="overlay-block">
+              <div class="overlay-title">Coverage</div>
+              <div class="coverage-legend">
+                <span class="legend-dot primary"></span> Patrol Sector
+                <span class="legend-dot warning"></span> Priority Corridor
+                <span class="legend-dot danger"></span> Restricted Zone
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <aside class="intel-panel">
+          <section class="panel" id="vehicle-panel">
+            <header>
+              <h2>Vehicle Tracking</h2>
+              <span class="tag">License / Threat</span>
+            </header>
+            <div class="panel-body" id="vehicle-list"></div>
+          </section>
+
+          <section class="panel" id="person-panel">
+            <header>
+              <h2>Person Tracking</h2>
+              <span class="tag">Biometrics / Last seen</span>
+            </header>
+            <div class="panel-body" id="person-list"></div>
+          </section>
+        </aside>
+
+        <section class="comm-panel">
+          <div class="panel comms">
+            <header>
+              <div>
+                <h2>Secure Mesh Comms</h2>
+                <p>Encrypted whisper net between ground teams</p>
+              </div>
+              <button class="btn ghost" id="broadcast-btn">Emergency Broadcast</button>
+            </header>
+            <div class="comms-body">
+              <div class="officer-grid" id="officer-grid"></div>
+              <div class="message-feed" id="message-feed"></div>
+              <div class="composer">
+                <input
+                  type="text"
+                  id="composer-input"
+                  placeholder="Send quantum-encrypted directive..."
+                />
+                <button class="btn" id="send-btn">Transmit</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel diagnostics">
+            <header>
+              <h2>System Diagnostics</h2>
+              <span class="tag">Live</span>
+            </header>
+            <div class="metrics" id="metrics"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-o3PFmz2dS8G2QJQWY2iXoaZySUdkc5kOcND/qY+4XCI="
+      crossorigin=""
+    ></script>
+    <script src="app.js" defer></script>
+  </body>
+</html>

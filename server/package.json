@@ -1,0 +1,26 @@
+{
+  "name": "drone-security-server",
+  "version": "1.0.0",
+  "description": "Command center backend for drone security system demo",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "dev": "nodemon index.js",
+    "start": "node index.js",
+    "lint": "echo 'No lint step configured'"
+  },
+  "keywords": [
+    "drones",
+    "security"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^5.2.1",
+    "uuid": "^13.0.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.11"
+  }
+}

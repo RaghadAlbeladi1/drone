@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Riyadh Drone Security Command</title>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha512-sA+e2FWb1srwHwZtUzHxZhclwx/8h+C8FYuxRw+ypVLZNl1WxZmf0RduCMsZ71B4Q74QdHcQ44OHjWwP9Z3gFg=="
+      crossorigin=""
+    />
+    <link
+      rel="preconnect"
+      href="https://fonts.googleapis.com"
+    />
+    <link
+      rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="top-bar">
+        <div class="identity">
+          <div class="badge">RDC</div>
+          <div>
+            <h1>Riyadh Drone Command</h1>
+            <p>Sector Alpha · Joint Security Task Force</p>
+          </div>
+        </div>
+        <div class="telemetry">
+          <div>
+            <span>Network</span>
+            <strong>Quantum Mesh · Stable</strong>
+          </div>
+          <div>
+            <span>Encryption</span>
+            <strong>AES-256 + QKD Handshake</strong>
+          </div>
+          <div>
+            <span>Last Sync</span>
+            <strong id="syncClock">--:--:--</strong>
+          </div>
+        </div>
+        <div class="action-buttons">
+          <button class="ghost">Hold Pattern</button>
+          <button class="ghost">Deploy Patrol</button>
+          <button class="primary">Launch Intercept</button>
+        </div>
+      </header>
+
+      <main class="main-grid">
+        <section class="map-panel card">
+          <div class="panel-head">
+            <div>
+              <h2>Live Riyadh Map</h2>
+              <p>Real-time aerial telemetry with encrypted feeds</p>
+            </div>
+            <div class="legend">
+              <span><i class="legend-dot drone"></i> Drone</span>
+              <span><i class="legend-dot vehicle"></i> Vehicle</span>
+              <span><i class="legend-dot person"></i> Person</span>
+            </div>
+          </div>
+          <div class="map-wrapper">
+            <div id="map"></div>
+            <div class="grid-overlay"></div>
+            <div class="radar-sweep"></div>
+          </div>
+          <div class="video-strip">
+            <div class="feed-card" data-drone="Falcon-1">
+              <div class="feed-label">
+                <span>Drone 01 · Falcon-1</span>
+                <small>Officer Lina · 3.2km</small>
+              </div>
+              <div class="feed-view shimmering"></div>
+            </div>
+            <div class="feed-card" data-drone="Falcon-2">
+              <div class="feed-label">
+                <span>Drone 02 · Falcon-2</span>
+                <small>Officer Saeed · 1.9km</small>
+              </div>
+              <div class="feed-view shimmering"></div>
+            </div>
+            <div class="feed-card" data-drone="Falcon-3">
+              <div class="feed-label">
+                <span>Drone 03 · Falcon-3</span>
+                <small>Officer Rania · 4.5km</small>
+              </div>
+              <div class="feed-view shimmering"></div>
+            </div>
+            <div class="feed-card" data-drone="Falcon-4">
+              <div class="feed-label">
+                <span>Drone 04 · Falcon-4</span>
+                <small>Officer Omar · 2.7km</small>
+              </div>
+              <div class="feed-view shimmering"></div>
+            </div>
+          </div>
+        </section>
+
+        <aside class="intel-stack">
+          <section class="card tracking-panel">
+            <div class="panel-head">
+              <div>
+                <h2>Tracking Dashboard</h2>
+                <p>Vehicles, persons, and live incidents</p>
+              </div>
+              <span class="status-pill">Autonomous lock</span>
+            </div>
+            <div class="tracking-columns">
+              <div>
+                <h3>Vehicles</h3>
+                <div id="vehicleList" class="list"></div>
+              </div>
+              <div>
+                <h3>Persons</h3>
+                <div id="personList" class="list"></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="card comms-panel">
+            <div class="panel-head">
+              <div>
+                <h2>Secure Communications</h2>
+                <p>Encrypted drone ⇄ officer mesh</p>
+              </div>
+              <div class="comms-meta">
+                <span>Latency &lt; 12ms</span>
+                <span>Stealth mode · Active</span>
+              </div>
+            </div>
+            <div class="comms-feed" id="commsFeed"></div>
+            <form id="commsForm" class="comms-form">
+              <select id="channelSelect">
+                <option value="All Units">All Units</option>
+                <option value="Falcon-1">Falcon-1</option>
+                <option value="Falcon-2">Falcon-2</option>
+                <option value="Falcon-3">Falcon-3</option>
+                <option value="Falcon-4">Falcon-4</option>
+              </select>
+              <input
+                type="text"
+                id="messageInput"
+                placeholder="Transmit encrypted directive..."
+                required
+              />
+              <button type="submit">Send</button>
+            </form>
+          </section>
+        </aside>
+      </main>
+
+      <section class="lower-grid">
+        <div class="card fleet-panel">
+          <div class="panel-head">
+            <h2>Drone Fleet</h2>
+            <p>Battery, altitude, and mission channel</p>
+          </div>
+          <div id="droneTable" class="fleet-table"></div>
+        </div>
+        <div class="card threat-panel">
+          <div class="panel-head">
+            <h2>Threat Intelligence</h2>
+            <p>Escalation ladder & response playbooks</p>
+          </div>
+          <ul class="threat-list" id="threatList"></ul>
+        </div>
+      </section>
+    </div>
+
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha512-hoalWLoI8r4UszCkZ5kLZCkxzgv2Fne5DEij8Vt3BCrjXK5gC1cKqzHAw14p7rG02zjUMrjPEjFj0cGIs2WQ+A=="
+      crossorigin=""
+    ></script>
+    <script src="app.js" type="module"></script>
+  </body>
+</html>
